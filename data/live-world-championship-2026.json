@@ -52,6 +52,16 @@
    "white_rating": 2782,
    "black_rating": 2710,
    "result": "1-0"
+  },
+  {
+   "f": "classical",
+   "date": "2026-11-11",
+   "round": "6.1",
+   "white": 46616543,
+   "black": 14205483,
+   "white_rating": 2710,
+   "black_rating": 2782,
+   "result": "0-1"
   }
  ]
 }
