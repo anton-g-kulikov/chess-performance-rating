@@ -5,7 +5,7 @@
  "games": [
   {
    "f": "classical",
-   "date": "2026-11-11",
+   "date": "2026-11-24",
    "round": "1.1",
    "white": 14205483,
    "black": 46616543,
@@ -15,7 +15,7 @@
   },
   {
    "f": "classical",
-   "date": "2026-11-11",
+   "date": "2026-11-25",
    "round": "2.1",
    "white": 46616543,
    "black": 14205483,
@@ -25,7 +25,7 @@
   },
   {
    "f": "classical",
-   "date": "2026-11-11",
+   "date": "2026-11-26",
    "round": "3.1",
    "white": 14205483,
    "black": 46616543,
@@ -35,7 +35,7 @@
   },
   {
    "f": "classical",
-   "date": "2026-11-11",
+   "date": "2026-11-28",
    "round": "4.1",
    "white": 46616543,
    "black": 14205483,
@@ -45,7 +45,7 @@
   },
   {
    "f": "classical",
-   "date": "2026-11-11",
+   "date": "2026-11-29",
    "round": "5.1",
    "white": 14205483,
    "black": 46616543,
@@ -55,13 +55,23 @@
   },
   {
    "f": "classical",
-   "date": "2026-11-11",
+   "date": "2026-11-30",
    "round": "6.1",
    "white": 46616543,
    "black": 14205483,
    "white_rating": 2710,
    "black_rating": 2782,
    "result": "0-1"
+  },
+  {
+   "f": "classical",
+   "date": "2026-12-02",
+   "round": "7.1",
+   "white": 14205483,
+   "black": 46616543,
+   "white_rating": 2782,
+   "black_rating": 2710,
+   "result": "1/2-1/2"
   }
  ]
 }

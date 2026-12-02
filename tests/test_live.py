@@ -46,6 +46,16 @@ class LiveTest(unittest.TestCase):
         self.assertEqual(m["tpr"], {"a": 2754, "b": 2757})
         self.assertTrue(m["live"]["over"])
 
+    def test_a_game_is_dated_by_its_round_not_the_broadcasts_one_date(self):
+        # The 2026 broadcast's PGN gives every game the day it was set up.
+        tag = lambda rid, n: {"Date": "2026.11.11", "Round": str(n), "Result": "1/2-1/2",
+                              "WhiteFideId": str(DING), "BlackFideId": str(GUKESH),
+                              "BroadcastURL": f"https://lichess.org/broadcast/wch/game-{n}/{rid}"}
+        tags = [tag("r1", 1), tag("r2", 2)]
+        dated = games(tags, DING, GUKESH, {"r1": 0, "r2": 1}, dates={"r1": "2026-11-24", "r2": "2026-11-25"})
+        self.assertEqual([g["date"] for g in dated], ["2026-11-24", "2026-11-25"])
+        self.assertEqual([g["date"] for g in games(tags, DING, GUKESH, {})], ["2026-11-11"] * 2)
+
     def test_part_way_through_nobody_has_won(self):
         g = broadcast_2024()[:5]
         m = from_live(SPEC, {"games": g, "over": False})

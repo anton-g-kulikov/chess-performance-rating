@@ -80,9 +80,12 @@ def time_format(tc: str, fallback: str = "classical") -> str:
 FIDE_TC = {"standard": "classical", "rapid": "rapid", "blitz": "blitz"}
 
 
-def games(tags: List[Dict[str, str]], a: int, b: int, order: Dict[str, int], fallback: str = "classical") -> List[dict]:
+def games(tags: List[Dict[str, str]], a: int, b: int, order: Dict[str, int], fallback: str = "classical",
+          dates: Optional[Dict[str, str]] = None) -> List[dict]:
     """The finished games between ``a`` and ``b``, oldest first.  ``order``
-    places each broadcast round (its id, the last part of BroadcastURL)."""
+    places each broadcast round (its id, the last part of BroadcastURL);
+    ``dates`` gives a round's day, which wins over the PGN's Date tag: a
+    broadcast can carry one Date for every game (2026: the day it was set up)."""
     out = []
     for t in tags:
         if t.get("Result") not in RESULTS:
@@ -96,7 +99,7 @@ def games(tags: List[Dict[str, str]], a: int, b: int, order: Dict[str, int], fal
         rid = (t.get("BroadcastURL") or "").rstrip("/").rsplit("/", 1)[-1]
         out.append({
             "f": time_format(t.get("TimeControl", ""), fallback),
-            "date": t.get("Date", "").replace(".", "-"),
+            "date": (dates or {}).get(rid) or t.get("Date", "").replace(".", "-"),
             "round": t.get("Round", ""),
             "white": w, "black": k,
             "white_rating": int(t["WhiteElo"]) if t.get("WhiteElo", "").isdigit() else None,
@@ -135,9 +138,11 @@ def fetch(spec: dict) -> dict:
     for tid in tour_ids:
         tour = first if tid == spec["lichess"] else json.loads(_get(f"{API}/{tid}", "application/json"))
         order = {r["id"]: rounds + i for i, r in enumerate(tour["rounds"])}
+        dates = {r["id"]: datetime.fromtimestamp(r["startsAt"] / 1000, timezone.utc).date().isoformat()
+                 for r in tour["rounds"] if r.get("startsAt")}
         rounds += len(tour["rounds"])
         fallback = FIDE_TC.get((tour["tour"].get("info") or {}).get("fideTC"), "classical")
-        found += games(headers(_get(f"{API}/{tid}.pgn", "application/x-chess-pgn")), a, b, order, fallback)
+        found += games(headers(_get(f"{API}/{tid}.pgn", "application/x-chess-pgn")), a, b, order, fallback, dates)
         done.append(all(r.get("finished") for r in tour["rounds"]))
     # Every round marked finished: the match is over (it can also end early, at 7½;
     # matches.py sees that from the score).
