@@ -1,8 +1,7 @@
 {
  "title": "Performance rating lists",
- "scope": "Rating periods: **December 2025 – November 2026** FIDE lists (12 periods).",
+ "scope": "Rating periods: **January 2026 – December 2026** FIDE lists (12 periods).",
  "periods": [
-  "2025-12-01",
   "2026-01-01",
   "2026-02-01",
   "2026-03-01",
@@ -13,13 +12,15 @@
   "2026-08-01",
   "2026-09-01",
   "2026-10-01",
-  "2026-11-01"
+  "2026-11-01",
+  "2026-12-01"
  ],
  "min_games": {
   "classical": 20,
   "rapid": 20,
   "blitz": 40
  },
- "pool_note": "the 164 players on FIDE's current open top-100 classical, rapid and blitz lists",
+ "year": null,
+ "pool_note": "the 163 players on FIDE's current open top-100 classical, rapid and blitz lists",
  "rating_note": "current FIDE rating"
 }
